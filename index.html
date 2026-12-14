@@ -1,12 +1,1179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillpedia — Sekali Bayar, Lifetime Access</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============ CSS VARIABLES ============ */
+        :root {
+            --bg: #0A0A0A;
+            --bg-soft: #111111;
+            --bg-card: #161616;
+            --border: #262626;
+            --text: #EDEDED;
+            --text-muted: #9A9A9A;
+            --yellow: #FFD600;
+            --yellow-dim: #B8A000;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
 
-Tentang upgradeskillme
+        /* ============ RESET & BASE ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-upgradeskillme adalah agensi digital yang berfokus pada akselerasi pertumbuhan bisnis di era modern. Kami hadir untuk membantu merek, perusahaan, dan pelaku usaha bertransformasi secara digital melalui strategi yang terukur, kreatif, dan berorientasi pada hasil.
-Di tengah lanskap digital yang terus berubah dengan cepat, kami percaya bahwa setiap bisnis perlu terus "meng-upgrade" cara mereka berkomunikasi dan menjangkau audiens. Oleh karena itu, upgradeskillme tidak hanya bertindak sebagai penyedia jasa, melainkan sebagai mitra strategis yang merancang solusi digital secara menyeluruh.
-Layanan Utama Kami:
-• Digital Marketing & Ads: Strategi pemasaran berbasis data untuk meningkatkan konversi dan jangkauan pasar.
-• Social Media Management: Pengelolaan konten kreatif yang membangun interaksi dan loyalitas audiens.
-• Web & App Development: Pembuatan situs web dan aplikasi yang fungsional, responsif, serta ramah pengguna.
-• Branding & Creative Design: Perancangan identitas visual yang kuat agar merek Anda tampil menonjol.
-Mengapa Memilih Kami?
-Kami memadukan kreativitas, teknologi terbaru, dan analisis data untuk memastikan setiap kampanye memberikan dampak nyata bagi bisnis Anda. Bersama upgradeskillme, saatnya membawa potensi bisnis Anda ke level berikutnya.
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s ease;
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .logo .dot {
+            color: var(--yellow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a {
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--yellow);
+        }
+
+        .nav-cta {
+            background: var(--yellow);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.825rem;
+            padding: 9px 20px;
+            border-radius: 50px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 214, 0, 0.25);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 1.4rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            padding: 150px 0 90px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 214, 0, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 214, 0, 0.1);
+            border: 1px solid rgba(255, 214, 0, 0.25);
+            color: var(--yellow);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 22px;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-badge .pulse {
+            width: 7px;
+            height: 7px;
+            background: var(--yellow);
+            border-radius: 50%;
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 5.2vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--yellow);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 14px 32px;
+            border-radius: 50px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 214, 0, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s ease, background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--yellow);
+            background: rgba(255, 214, 0, 0.04);
+        }
+
+        /* Hero Stats */
+        .hero-stats {
+            display: flex;
+            gap: 36px;
+            margin-top: 44px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item .stat-num {
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--yellow);
+            line-height: 1.1;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Hero Visual Card */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--yellow), transparent);
+        }
+
+        .price-card .tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 16px;
+        }
+
+        .price-card .price-old {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-bottom: 4px;
+        }
+
+        .price-card .price-now {
+            font-family: var(--font-display);
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .price-card .price-now small {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-left: 4px;
+        }
+
+        .price-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .price-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .price-features li::before {
+            content: '✓';
+            color: var(--yellow);
+            font-weight: 700;
+            font-size: 0.8rem;
+            width: 18px;
+            height: 18px;
+            background: rgba(255, 214, 0, 0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .price-card .btn-primary {
+            width: 100%;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        /* ============ SECTION GLOBAL ============ */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        .section-header {
+            margin-bottom: 52px;
+        }
+
+        /* ============ ABOUT / TENTANG ============ */
+        .about {
+            border-top: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .visi-misi {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .visi-box,
+        .misi-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px;
+        }
+
+        .visi-box h3,
+        .misi-box h3 {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .visi-box h3::before,
+        .misi-box h3::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: var(--yellow);
+            border-radius: 2px;
+        }
+
+        .visi-box p,
+        .misi-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ============ FITUR UTAMA ============ */
+        .fitur {
+            border-top: 1px solid var(--border);
+        }
+
+        .fitur-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .fitur-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .fitur-card:hover {
+            border-color: rgba(255, 214, 0, 0.35);
+            transform: translateY(-4px);
+        }
+
+        .fitur-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 214, 0, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+        }
+
+        .fitur-card h3 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .fitur-card p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ============ KELAS / COURSES ============ */
+        .kelas {
+            border-top: 1px solid var(--border);
+        }
+
+        .kelas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .kelas-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 22px;
+            transition: border-color 0.2s ease;
+        }
+
+        .kelas-card:hover {
+            border-color: rgba(255, 214, 0, 0.3);
+        }
+
+        .kelas-card .kat {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 8px;
+        }
+
+        .kelas-card h4 {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .kelas-meta {
+            display: flex;
+            gap: 14px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .kelas-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ============ TESTIMONI ============ */
+        .testimoni {
+            border-top: 1px solid var(--border);
+        }
+
+        .testimoni-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .testi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testi-stars {
+            color: var(--yellow);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .testi-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testi-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 214, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--yellow);
+            flex-shrink: 0;
+        }
+
+        .testi-author .name {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .testi-author .role {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ============ CTA BANNER ============ */
+        .cta-section {
+            border-top: 1px solid var(--border);
+        }
+
+        .cta-banner {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 56px 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 214, 0, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-banner h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cta-banner p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 480px;
+            margin: 0 auto 28px;
+            position: relative;
+        }
+
+        .cta-banner .btn-primary {
+            position: relative;
+            padding: 16px 44px;
+            font-size: 1rem;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .footer-brand .dot {
+            color: var(--yellow);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .footer-links a:hover {
+            color: var(--yellow);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hero-visual {
+                justify-content: flex-start;
+            }
+
+            .price-card {
+                max-width: 100%;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .fitur-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .kelas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimoni-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .navbar-inner {
+                justify-content: space-between;
+            }
+
+            .hero {
+                padding: 120px 0 70px;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+
+            .fitur-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kelas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-banner {
+                padding: 40px 24px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Mobile menu (simple toggle) */
+        .nav-links.open {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 68px;
+            left: 0;
+            right: 0;
+            background: var(--bg-soft);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 24px;
+            gap: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a href="#" class="logo">Skillpedia<span class="dot">.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#fitur">Fitur</a></li>
+                <li><a href="#kelas">Kelas</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+            </ul>
+            <a href="#cta" class="nav-cta">Beli Paket</a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse"></span>
+                        CUMA 50 RIBU · PALING WORTH IT
+                    </div>
+                    <h1>
+                        Belajar Skill Online,<br>
+                        <span class="highlight">Sekali Bayar</span><br>
+                        Dapat Semua.
+                    </h1>
+                    <p class="hero-desc">
+                        Akses lifetime ke semua kelas & ebook di Skillpedia. Free update, sertifikat bernilai & JP, plus grup komunitas. Visi kami: mewujudkan Generasi Indonesia Emas.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#cta" class="btn-primary">Ambil Akses Lifetime →</a>
+                        <a href="#kelas" class="btn-outline">Lihat Kelas</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-num">54.566+</div>
+                            <div class="stat-label">Member Aktif</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">49+</div>
+                            <div class="stat-label">Kelas Tersedia</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">1.160+</div>
+                            <div class="stat-label">Materi Video</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="price-card">
+                        <div class="tag">Paket Belajar Komplit</div>
+                        <div class="price-old">Rp 720.000</div>
+                        <div class="price-now">Rp 50.000<small>/ sekali bayar</small></div>
+                        <ul class="price-features">
+                            <li>Akses semua kelas (lifetime)</li>
+                            <li>Free update kelas baru</li>
+                            <li>E-sertifikat dengan nilai & JP</li>
+                            <li>Grup komunitas member</li>
+                            <li>Bonus 12+ ebook pendukung</li>
+                        </ul>
+                        <a href="#cta" class="btn-primary">Beli Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ TENTANG ============ -->
+    <section class="about" id="tentang">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Tentang Skillpedia</div>
+                <h2 class="section-title">Platform belajar skill<br>terlengkap & termurah.</h2>
+                <p class="section-desc">
+                    Skillpedia adalah platform edukasi online asal Bandung yang fokus pada pengembangan skill praktis di berbagai bidang. Model kami sederhana: <strong style="color: var(--yellow);">sekali bayar, akses semua</strong>.
+                </p>
+            </div>
+            <div class="about-grid">
+                <div class="visi-misi">
+                    <div class="visi-box">
+                        <h3>Visi</h3>
+                        <p>Mewujudkan Generasi Indonesia Emas melalui akses pendidikan skill yang terjangkau dan berkualitas untuk semua.</p>
+                    </div>
+                    <div class="misi-box">
+                        <h3>Misi</h3>
+                        <p>1 Juta Member/Tahun belajar di Skillpedia — dengan kurikulum yang relevan terhadap kebutuhan industri, materi yang “daging semua”, dan harga yang tidak memberatkan.</p>
+                    </div>
+                </div>
+                <div class="visi-misi">
+                    <div class="visi-box">
+                        <h3>Kenapa Skillpedia?</h3>
+                        <p>“Fitur bintang lima dengan harga kaki lima.” Kami percaya belajar skill tidak harus mahal. Setiap kelas minimal 20 materi, disusun sesuai kebutuhan dunia kerja nyata.</p>
+                    </div>
+                    <div class="misi-box">
+                        <h3>Untuk Siapa?</h3>
+                        <p>Mahasiswa, karyawan, freelancer, pemilik usaha online, atau siapa pun yang ingin upgrade skill tanpa harus keluar biaya besar. Cocok untuk pemula hingga yang ingin memperdalam.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FITUR UTAMA ============ -->
+    <section class="fitur" id="fitur">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Fitur Utama</div>
+                <h2 class="section-title">Ini yang kamu dapatkan<br>setelah jadi member.</h2>
+            </div>
+            <div class="fitur-grid">
+                <div class="fitur-card">
+                    <div class="fitur-icon">♾️</div>
+                    <h3>Lifetime Access</h3>
+                    <p>Akses semua kelas selama website Skillpedia ada. Sekali bayar, tidak ada biaya bulanan atau perpanjangan.</p>
+                </div>
+                <div class="fitur-card">
+                    <div class="fitur-icon">🎓</div>
+                    <h3>Sertifikat Bernilai & JP</h3>
+                    <p>E-sertifikat dilengkapi nilai, jam pelajaran (JP), kode QR validasi, dan nomor sertifikat resmi.</p>
+                </div>
+                <div class="fitur-card">
+                    <div class="fitur-icon">👥</div>
+                    <h3>Grup Komunitas</h3>
+                    <p>Gabung ekosistem belajar daring: perluas jaringan, diskusi, dan saling dukung sesama member.</p>
+                </div>
+                <div class="fitur-card">
+                    <div class="fitur-icon">📚</div>
+                    <h3>Bonus Ebook</h3>
+                    <p>12+ ebook pendukung (WordPress, Canva, Shopee, Capcut, dll.) gratis untuk melengkapi belajarmu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ KELAS ============ -->
+    <section class="kelas" id="kelas">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Katalog Kelas</div>
+                <h2 class="section-title">Semua kelas bisa kamu akses.<br>Lifetime, free update.</h2>
+                <p class="section-desc">
+                    Lebih dari 49 kelas dan 1.160+ materi video, tersebar dalam 8 kategori. Setelah jadi member, semuanya terbuka.
+                </p>
+            </div>
+            <div class="kelas-grid">
+                <div class="kelas-card">
+                    <div class="kat">Office</div>
+                    <h4>Microsoft Word, Excel, PowerPoint, Google Docs/Spreadsheet/Slide</h4>
+                    <div class="kelas-meta">
+                        <span>📄 9 Kelas</span>
+                        <span>⏱️ Lifetime</span>
+                    </div>
+                </div>
+                <div class="kelas-card">
+                    <div class="kat">Digital Marketing</div>
+                    <h4>Shopee, TikTok Shop, Meta Ads, Google Ads, SEO, Copywriting, WA Marketing</h4>
+                    <div class="kelas-meta">
+                        <span>📄 10 Kelas</span>
+                        <span>⏱️ Lifetime</span>
+                    </div>
+                </div>
+                <div class="kelas-card">
+                    <div class="kat">Desain Grafis</div>
+                    <h4>Canva, Photoshop, Illustrator, Inkscape, CorelDraw, PixelLab, Lightroom</h4>
+                    <div class="kelas-meta">
+                        <span>📄 10 Kelas</span>
+                        <span>⏱️ Lifetime</span>
+                    </div>
+                </div>
+                <div class="kelas-card">
+                    <div class="kat">Video Editing</div>
+                    <h4>CapCut, Adobe Premiere Pro, Kinemaster, Alight Motion, VN, After Effect</h4>
+                    <div class="kelas-meta">
+                        <span>📄 7 Kelas</span>
+                        <span>⏱️ Lifetime</span>
+                    </div>
+                </div>
+                <div class="kelas-card">
+                    <div class="kat">Artificial Intelligence</div>
+                    <h4>ChatGPT, Gemini, Claude, AI Chatbot, Hermes, Antigravity IDE</h4>
+                    <div class="kelas-meta">
+                        <span>📄 10 Kelas</span>
+                        <span>⏱️ Lifetime</span>
+                    </div>
+                </div>
+                <div class="kelas-card">
+                    <div class="kat">CMS & Website</div>
+                    <h4>WordPress 5.X, Blogger Blogspot</h4>
+                    <div class="kelas-meta">
+                        <span>📄 2 Kelas</span>
+                        <span>⏱️ Lifetime</span>
+                    </div>
+                </div>
+                <div class="kelas-card">
+                    <div class="kat">Bahasa Asing</div>
+                    <h4>English Fundamentals, TOEFL Preparation, Listening, Structure, Reading</h4>
+                    <div class="kelas-meta">
+                        <span>📄 5 Kelas</span>
+                        <span>⏱️ Lifetime</span>
+                    </div>
+                </div>
+                <div class="kelas-card">
+                    <div class="kat">Informatika</div>
+                    <h4>HTML CSS JS, Data Science Python, UI/UX Design, Game 2D Unity</h4>
+                    <div class="kelas-meta">
+                        <span>📄 4 Kelas</span>
+                        <span>⏱️ Lifetime</span>
+                    </div>
+                </div>
+                <div class="kelas-card">
+                    <div class="kat">Umum</div>
+                    <h4>SKD CPNS/CASN, ChatGPT Smartphone, Gemini AI untuk Bisnis</h4>
+                    <div class="kelas-meta">
+                        <span>📄 3 Kelas</span>
+                        <span>⏱️ Lifetime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONI ============ -->
+    <section class="testimoni" id="testimoni">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Testimoni Member</div>
+                <h2 class="section-title">Kata mereka yang sudah<br>bergabung.</h2>
+            </div>
+            <div class="testimoni-grid">
+                <div class="testi-card">
+                    <div>
+                        <div class="testi-stars">★★★★★</div>
+                        <p>“Kelas paling murah dari ratusan kelas sejenis yang sudah pernah saya ikutin. Tapi materinya top abis, daging semua. Sangat recommended!”</p>
+                    </div>
+                    <div class="testi-author">
+                        <div class="testi-avatar">AR</div>
+                        <div>
+                            <div class="name">Adi Rizkie Chandra</div>
+                            <div class="role">Member Skillpedia</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div>
+                        <div class="testi-stars">★★★★★</div>
+                        <p>“Harga murah, tapi manfaatnya luar biasa. Sangat membantu saya mendesain produk jualan olshop. Setelah belajar, saya lebih paham seluk beluk Canva.”</p>
+                    </div>
+                    <div class="testi-author">
+                        <div class="testi-avatar">EY</div>
+                        <div>
+                            <div class="name">Efri Yenny</div>
+                            <div class="role">Member Skillpedia</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div>
+                        <div class="testi-stars">★★★★★</div>
+                        <p>“Materinya lengkap banget, pembahasan per materi dari A sampai Z. Ngajarnya beneran, bukan cuma baca teks. Mudah dimengerti dengan contoh-contoh konkret.”</p>
+                    </div>
+                    <div class="testi-author">
+                        <div class="testi-avatar">MF</div>
+                        <div>
+                            <div class="name">Malik Fajar Al Qorni</div>
+                            <div class="role">Member Skillpedia</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-banner">
+                <h2>Siap upgrade skill<br>tanpa bikin kantong bolong?</h2>
+                <p>Gabung 54.566+ member lainnya. Sekali bayar Rp 50.000, akses semua kelas selamanya. Free update. Free sertifikat. Free grup komunitas.</p>
+                <a href="https://skillpedia.id" target="_blank" rel="noopener" class="btn-primary">Buka Halaman Pembelian →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-brand">Skillpedia<span class="dot">.</span></div>
+            <div class="footer-links">
+                <a href="#tentang">Tentang</a>
+                <a href="#fitur">Fitur</a>
+                <a href="#kelas">Kelas</a>
+                <a href="#testimoni">Testimoni</a>
+            </div>
+            <div>© 2026 Skillpedia. Halaman profil — bukan situs resmi.</div>
+        </div>
+    </footer>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // Mobile menu toggle
+        const toggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        toggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            toggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+        });
+
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                toggle.textContent = '☰';
+            });
+        });
+
+        // Active nav link highlighting on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navAnchors = document.querySelectorAll('.nav-links a');
+
+        function highlightNav() {
+            const scrollY = window.scrollY + 100;
+            let currentId = '';
+
+            sections.forEach(section => {
+                if (section.offsetTop <= scrollY) {
+                    currentId = section.getAttribute('id');
+                }
+            });
+
+            navAnchors.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + currentId) {
+                    a.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightNav, { passive: true });
+        highlightNav();
+
+        // Navbar background intensifies on scroll
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.85)';
+            }
+        }, { passive: true });
+    </script>
+
+</body>
+</html>
